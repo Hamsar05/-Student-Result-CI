@@ -11,13 +11,13 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'py -m pip install pytest'
+                bat '"C:\\Users\\hamsa\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe" -m pip install pytest'
             }
         }
 
         stage('Unit Testing') {
             steps {
-                bat 'py -m pytest -v'
+                bat '"C:\\Users\\hamsa\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe" -m pytest -v'
             }
         }
     }
@@ -26,6 +26,7 @@ pipeline {
         success {
             echo 'All unit tests passed successfully!'
         }
+
         failure {
             echo 'Unit testing failed. Please fix the errors.'
         }
